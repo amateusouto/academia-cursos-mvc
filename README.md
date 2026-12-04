@@ -2,7 +2,7 @@
 
 Aplicación web estática desarrollada con **HTML5**, **CSS3** y **JavaScript (POO y patrón MVC)** para el alta, validación, ocultación y gestión dinámica de cursos en memoria.
 
-🔗 **Demo en vivo:** *(añadir URL de Vercel tras desplegar)*
+🔗 **Demo en vivo:** [https://academia-cursos-mvc.vercel.app/](https://academia-cursos-mvc.vercel.app/)
 
 ![Vista previa de Academia — Alta y Gestión de Cursos](media/preview.jpg)
 
