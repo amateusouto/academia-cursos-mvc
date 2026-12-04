@@ -1,0 +1,344 @@
+/* Variables CSS globales para mantener coherencia visual */
+:root {
+    --color-fondo: #f4f6f9;
+    --color-superficie: #ffffff;
+    --color-texto: #1e293b;
+    --color-texto-suave: #475569;
+    --color-borde: #cbd5e1;
+    --color-primario: #1d4ed8;
+    --color-primario-hover: #c9775e;
+    --color-secundario: #85c95e;
+    --color-foco-borde: #ca8a04;
+    --color-foco-fondo: #fae7bd;
+    --color-exito-bg: #dcfce7;
+    --color-exito-texto: #166534;
+    --color-error-bg: #fee2e2;
+    --color-error-texto: #991b1b;
+    --color-info-bg: #e0f2fe;
+    --color-info-texto: #075985;
+    --color-ocultar: #d97706;
+    --color-eliminar: #dc2626;
+    --radio-borde: 0.5rem;
+}
+
+/* Reseteo básico de caja */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Estilos base del cuerpo de la página */
+body {
+    margin: 0;
+    padding: 1.5rem 1rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    background-image: url("/media/fondo.jpg");
+    background-repeat: repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    color: var(--color-texto);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Contenedor principal centrado */
+.contenedor-principal {
+    max-width: 58rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Cabecera y paneles */
+.cabecera h1, h2 {
+    margin: 0 0 0.25rem;
+    text-align: center;
+}
+
+.cabecera h1 {
+    font-size: clamp(1.4rem, 2.5vw, 2.5rem);
+}
+
+.cabecera h2 {
+    font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+}
+
+.subtitulo {
+    margin: 0;
+    color: var(--color-texto-suave);
+    font-size: 0.95rem;
+}
+
+.panel {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    padding: 1.25rem 1.5rem;
+}
+
+.panel h2 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+}
+
+/* Cuadro de guía para el usuario */
+.guia-formato {
+    background-color: #f8fafc;
+    padding: 0.75rem 1rem;
+    border-radius: 0 var(--radio-borde) var(--radio-borde) 0;
+    margin-bottom: 1.25rem;
+    font-size: 0.92rem;
+}
+
+.guia-formato h3 {
+    margin: 0 0 0.35rem;
+    text-align: center;
+}
+
+.guia-formato ul {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.guia-formato code {
+    background-color: #e2e8f0;
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.25rem;
+    font-size: 0.88rem;
+}
+
+/* Formulario y campos */
+.campos-fila {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.campo-grupo label {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+input[type="text"] {
+    padding: 0.6rem 0.75rem;
+    font-size: 1rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Clase aplicada mediante eventos para cambiar el color de fondo de los botones al recibir el foco */
+.campo-enfocado {
+    background-color: var(--color-foco-fondo) !important; /* Usamos !important para asegurar que se aplique el estilo */
+    border-color: var(--color-foco-borde) !important;
+    outline: none;
+}
+
+.ayuda-campo {
+    color: var(--color-texto-suave);
+    font-size: 0.82rem;
+}
+
+/* Botones */
+.btn {
+    padding: 0.55rem 0.95rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radio-borde);
+    cursor: pointer;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.btn:hover {
+    opacity: 0.92;
+}
+
+.btn-primario {
+    background-color: var(--color-primario);
+    color: #ffffff;
+    display: block;
+    margin: 0 auto;
+}
+
+.btn-primario:hover {
+    background-color: var(--color-primario-hover);
+}
+
+.btn-secundario {
+    background-color: #e2e8f0;
+    color: var(--color-texto);
+}
+
+.btn-ocultar {
+    background-color: var(--color-ocultar);
+    color: #ffffff;
+}
+
+.btn-eliminar {
+    background-color: var(--color-eliminar);
+    color: #ffffff;
+}
+
+/* Barra superior del listado y contador */
+.barra-controles {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.botones-generales {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.grupo-oculto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.grupo-oculto input {
+    width: 12.5rem;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.9rem;
+}
+
+.contador {
+    display: flex;
+    gap: 1rem;
+    background-color: #f1f5f9;
+    padding: 0.6rem 1rem;
+    border-radius: var(--radio-borde);
+    border: 1px solid var(--color-borde);
+}
+
+.contador-dato {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contador-etiqueta {
+    font-size: 0.78rem;
+    color: var(--color-texto-suave);
+}
+
+.contador-numero {
+    font-size: 1.25rem;
+    color: var(--color-primario);
+}
+
+/* Mensajes de estado */
+.mensaje {
+    margin: 0.9rem 0 0;
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--radio-borde);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.mensaje:empty {
+    display: none;
+}
+
+.mensaje--info {
+    background-color: var(--color-info-bg);
+    color: var(--color-info-texto);
+}
+
+.mensaje--exito {
+    background-color: var(--color-exito-bg);
+    color: var(--color-exito-texto);
+}
+
+.mensaje--error {
+    background-color: var(--color-error-bg);
+    color: var(--color-error-texto);
+}
+
+/* Listado de cursos */
+.lista-cursos {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.curso-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    background-color: #fafafa;
+}
+
+.curso-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.curso-codigo {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-weight: 700;
+    background-color: #dbeafe;
+    color: #1e40af;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.3rem;
+    font-size: 0.9rem;
+}
+
+.curso-nombre {
+    font-weight: 500;
+}
+
+.curso-acciones {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.curso-vacio {
+    color: var(--color-texto-suave);
+    font-style: italic;
+    padding: 0.5rem 0;
+    text-align: center;
+}
+
+/* Ocultar etiqueta visualmente manteniendo accesibilidad */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}

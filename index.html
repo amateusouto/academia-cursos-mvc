@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Cursos</title>
+    <link rel="stylesheet" href="/css/academia.css">
+    <script defer src="js/modelo/modelo.js"></script>
+    <script defer src="js/vista/vista.js"></script>
+    <script defer src="js/controlador/controlador.js"></script>
+</head>
+
+<body>
+    <main class="contenedor-principal">
+        <header class="cabecera">
+            <h1>Academia</h1>
+            <h2>Alta y Gestión de Cursos</h2>
+        </header>
+
+        <!-- Sección superior: formulario para añadir cursos al array -->
+        <section class="panel panel-formulario" aria-labelledby="titulo-formulario">
+            <h2 id="titulo-formulario">Nuevo curso</h2>
+
+            <!-- Guía visible para ayudar al usuario a introducir los datos correctamente -->
+            <div class="guia-formato" role="note">
+                <h3><strong><span>NOTA: </span>Cómo rellenar los campos</strong></h3>
+                <ul>
+                    <li><strong>Código del curso (9 caracteres):</strong><br> 3 letras, 3 números, el símbolo <code>/</code> y 2 números del año (ejemplos: <code>MAT001/25</code>, <code>ASG123/26</code>). Se convierte automáticamente a mayúsculas.</li>
+                    <li><strong>Nombre del curso (entre 5 y 100 caracteres):</strong><br> Solo letras y espacios; la primera letra se pondrá automáticamente en mayúscula (ejemplo: <em>Matemáticas</em>).</li>
+                </ul>
+            </div>
+
+            <!-- Formulario de alta de cursos -->
+            <form id="form-curso" novalidate>
+                <div class="campos-fila">
+                    <div class="campo-grupo">
+                        <label for="input-codigo">Código del curso</label>
+                        <input
+                            type="text"
+                            id="input-codigo"
+                            name="codigo"
+                            // usamos maxlength para limitar la longitud del código a 9 caracteres, como se indica en el enunciado, ya las reglas de validación se aplican en el modelo en js
+                            maxlength="9"
+                            placeholder="Ej. MAT001/26"
+                            aria-describedby="ayuda-codigo"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="input-nombre">Nombre del curso</label>
+                        <input
+                            type="text"
+                            id="input-nombre"
+                            name="nombre"
+                            // usamos maxlength para limitar la longitud del nombre a 100 caracteres, como se indica en el enunciado
+                            maxlength="100"
+                            placeholder="Ej. Matemáticas"
+                            aria-describedby="ayuda-nombre"
+                            autocomplete="off"
+                        >
+                    </div>
+                </div>
+
+                <!-- Botón para enviar los datos al array -->
+                <button type="submit" id="btn-guardar-curso" class="btn btn-primario">
+                    Añadir curso al array
+                </button>
+            </form>
+
+            <!-- Mensajes que se crearan con un método que ayudara al usuario a entender cómo debe introducir los datos -->
+            <p id="mensaje-formulario" class="mensaje mensaje--info" role="status" aria-live="polite">
+                Introduce un código y un nombre válidos para registrar el curso. <!-- mensaje inicial que se mostrará al cargar la página, antes de que el usuario interactúe con el formulario -->
+            </p>
+        </section>
+
+        <!-- Sección inferior: controles de listado, contador y lista de cursos -->
+        <section class="panel panel-listado" aria-labelledby="titulo-listado">
+            <h2 id="titulo-listado">Listado de cursos</h2>
+
+            <!-- Barra superior de la zona de listados: 3 botones y contador de 2 números -->
+            <div class="barra-controles">
+                <div class="botones-generales">
+                    <!-- Botón 1: añadir todos los cursos del array al listado -->
+                    <button type="button" id="btn-mostrar-todos" class="btn btn-secundario">
+                        Añadir todos los cursos
+                    </button>
+
+                    <!-- Botón 2: quitar todos los cursos del listado mostrado -->
+                    <button type="button" id="btn-quitar-todos" class="btn btn-secundario">
+                        Quitar todos los cursos
+                    </button>
+
+                    <!-- Botón 3 y código asociado: añadir al final un curso oculto del array por su código -->
+                    <div class="grupo-oculto">
+                        <label for="input-codigo-oculto" class="sr-only">Código del curso oculto</label>
+                        <input
+                            type="text"
+                            id="input-codigo-oculto"
+                            maxlength="9"
+                            placeholder="Código oculto (DAW001/25)"
+                            autocomplete="off"
+                        >
+                        <button type="button" id="btn-mostrar-oculto" class="btn btn-secundario">
+                            Volver a mostrar curso oculto
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contador con dos números: visibles en listado / total en el array -->
+                <div class="contador" aria-label="Contador de cursos">
+                    <div class="contador-dato">
+                        <span class="contador-etiqueta">Visibles en listado:</span>
+                        <strong id="contador-visibles" class="contador-numero">0</strong>
+                    </div>
+                    <div class="contador-dato">
+                        <span class="contador-etiqueta">Total en array:</span>
+                        <strong id="contador-total" class="contador-numero">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mensajes de estado de las acciones sobre el listado -->
+            <p id="mensaje-listado" class="mensaje mensaje--info" role="status" aria-live="polite"></p>
+
+            <!-- Listado dinámico de cursos -->
+            <ul id="lista-cursos" class="lista-cursos"></ul>
+        </section>
+    </main>
+    
+</body>
+</html>
